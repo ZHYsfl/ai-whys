@@ -16,7 +16,7 @@
 
 ---
 
-![ai agents总览](pics/34.png)
+![ai agents总览](pics/34-ai-agents-overview.png)
 
 后续我会录一期视频讲解这张图。敬请期待！
 

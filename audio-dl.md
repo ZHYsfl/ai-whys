@@ -44,7 +44,7 @@ $$
 
 Codec 就是来解决这两件事的：先把波形压成低帧率的离散整数，语言模型只需要学这些整数；生成时再解码回波形。
 
-![codec&GAN](pics/31.png)
+![codec&GAN](pics/31-codec-gan.png)
 
 Codec的训练可以使用GAN（生成对抗网络），具体逻辑见实验代码学习即可。
 
@@ -70,9 +70,9 @@ ASR 的核心问题不是简单地把 RNN 换成 Transformer，而是：**怎样
 
 ### 1. 非自回归路线：Conformer + CTC (includes RoPE)
 
-![confromer approach](pics/32.png)
+![confromer approach](pics/32-conformer-asr.png)
 
-![RoPE](pics/37.png)
+![RoPE](pics/35-rope.png)
 
 ### 2. LLM 路线：AuT + projector + Qwen3-style LM (includes RoPE)
 
@@ -82,7 +82,7 @@ Qwen3-ASR 的代表性结构不是“音频直接塞进一个黑盒大模型”�
 2. **ASR SFT**：复用 AuT encoder，接 projector，把语音 embedding 放入 decoder-only LLM 的输入序列。
 3. **生成**：LLM 逐 token 输出文本，用 KV cache 避免每个新 token 都重算整段历史。
 
-![AuT approach](pics/33.png)
+![AuT approach](pics/33-aut-asr.png)
 
 教学版从零实现上述两条路线（但教学版不声称复现 Qwen3-ASR 的大规模能力（需要大规模的数据以及训练））。
 
@@ -99,7 +99,7 @@ Qwen3-ASR 的代表性结构不是“音频直接塞进一个黑盒大模型”�
 
 Codec 解决波形与离散 audio tokens 的相互转换，ASR 解决语音到文本；Moshi 进一步研究**机器如何一边听、一边说**。它不先把用户语音强制转成文本，也不等待一个完整说话轮次结束，而是联合建模三条信息：Moshi 自己说出的文本、Moshi 的音频、用户的音频。
 
-![Mimi 与 Moshi 总览](pics/39.png)
+![Mimi 与 Moshi 总览](pics/37-moshi-overview.png)
 
 图中左侧是 Mimi 的编解码器，右侧是 Moshi 的流式推理（上）与训练阶段（下）；后面的图会分别放大这些部分。
 
@@ -111,19 +111,19 @@ Codec 解决波形与离散 audio tokens 的相互转换，ASR 解决语音到�
 4. **延迟与流式状态**：acoustic delay 给 Temporal Transformer 留出建模码本依赖的机会；卷积缓存、overlap-add 和 KV Cache 让逐帧计算与整段计算保持一致。
 5. **训练与微调**：文本和音频分别计算带 mask 的交叉熵，语义码本加权；真实微调数据用左声道表示 Moshi、右声道表示用户，并支持全量微调与 LoRA。
 
-![Mimi 结构](pics/40.png)
+![Mimi 结构](pics/38-mimi-architecture.png)
 
 编码器由因果 SeaNet、瓶颈 Transformer、2× 下采样和 Split RVQ 组成：语义 VQ 与声学 RVQ 并行量化后相加，解码器再把 8 条码本还原成波形。
 
-![Moshi 训练阶段](pics/41.png)
+![Moshi 训练阶段](pics/39-moshi-training.png)
 
 17 条流先按 `delays` 逐行右移、头部填 initial token，再整段 teacher forcing：Temporal Transformer 预测文本，Depth Transformer 沿同一帧逐码本预测音频，输出按 delay 反移回帧号后与真值算加权交叉熵。
 
-![Moshi 流式推理阶段](pics/42.png)
+![Moshi 流式推理阶段](pics/40-moshi-streaming-inference.png)
 
 推理换成逐 tick 的环形 KV Cache：每个 tick 只喂一列，产出当前帧的文本、当前帧的语义和上一帧的声学。
 
-![LoRA](pics/38.png)
+![LoRA](pics/36-lora.png)
 
 LoRA 只训练旁挂的 A/B 两个低秩矩阵：前向是 `xW + scaling·xBA`，合并后 `W' = W + scaling·BA`，推理几乎没有额外开销；图中也对比了全量微调与 LoRA 的显存账本。
 

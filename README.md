@@ -95,7 +95,7 @@
 同一个知识点，三种互补的打开方式：
 
 - **笔记与推导**（[dl.md](dl.md) / [rl.md](rl.md) / [audio-dl.md](audio-dl.md) / [ai_agents.md](ai_agents.md)）——从原理、公式与系统数据流入手，先弄清"为什么"再谈"怎么用"
-- **插图总结**（[pics/](pics)）——43 张 Excalidraw 手绘风插图，把网络架构、数据流向和张量形状对齐画出来，一张图胜过一页文字
+- **插图总结**（[pics/](pics)）——40 张 Excalidraw 手绘风插图，把网络架构、数据流向和张量形状对齐画出来，一张图胜过一页文字
 - **复现代码**（[code/](code)）——从零实现 + 大量中文注释，每个"为什么"都对应一段能跑、能改的代码
 
 ## 建议的学习方式
@@ -126,7 +126,7 @@
 - **audio-dl.md**：语音/音频深度学习笔记，覆盖 neural audio codec、现代 ASR 与全双工 Moshi（持续更新中）
 - **ai_agents.md**：LLM-based AI Agents 的理论与工程实践，配套 Go/Python 双实现（持续更新中）
 - **dl_and_rl_and_ai_agent.svg / dl_and_rl_and_ai_agent.excalidraw**：学科全景架构图，SVG 矢量版 + Excalidraw 可编辑源文件，可见 DL、RL 与 AI Agent 的知识脉络如何串成一体（`pics/arch.png` 为同一张图的 PNG 导出）
-- **pics/**：43 张原创插图（Excalidraw 绘制），另有 3 张由代码生成的实验图
+- **pics/**：40 张原创插图（Excalidraw 绘制），另有 3 张由代码生成的实验图
 
 ## 运行环境
 

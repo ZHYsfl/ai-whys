@@ -20,7 +20,7 @@
 
 线性回归是一种回归算法，且是最简单的回归算法。
 
-![线性回归](pics/1.png)
+![线性回归](pics/1-linear-regression.png)
 
 设最终学习到的模型权重W形状是(m+1) * 1,即最终的模型是：
 
@@ -75,7 +75,7 @@ Softmax回归是一种多类分类算法。
 
 多类分类问题定义：给定n * (m+1)的矩阵X,代表n个样本，m个特征的样本组成的矩阵；给定n * 1的矩阵Y，代表n个样本的标签组成的矩阵，该矩阵的取值是离散多类的,一共k种。请学习X,Y中的规律（多类分类算法），使得给出一个新的样本x，预测该样本为y类别的概率尽可能大。
 
-![Softmax回归](pics/2.png)
+![Softmax回归](pics/2-softmax-regression.png)
 
 Softmax函数的定义是：
 
@@ -106,7 +106,7 @@ $$
 
 ## 三、多层感知机MLP
 
-![多层感知机MLP](pics/3.png)
+![多层感知机MLP](pics/3-mlp.png)
 
 ## 四、欠拟合、过拟合、VC维、正则项、权重衰退、丢弃法
 
@@ -156,7 +156,7 @@ $$
 
 dropout只在训练时对某些作用层发挥作用，推理时不发挥作用。
 
-![丢弃法dropout](pics/4.png)
+![丢弃法dropout](pics/4-dropout.png)
 
 #### 实验3：Dropout的具体实现
 >
@@ -280,7 +280,7 @@ Xavier初始化策略有助于提升数值稳定性，适用于在 0 点附近�
 
 从全连接到卷积，需要先明白图片特征提取的一些原则：平移不变性和局部性。
 
-![从全连接到卷积](pics/5.png)
+![从全连接到卷积](pics/5-fully-connected-to-conv.png)
 
 很容易有：
 
@@ -358,7 +358,7 @@ $$
 
 1×1的卷积层的本质：它不识别空间模式，只是融合通道。
 
-![1x1的卷积层](pics/6.png)
+![1x1的卷积层](pics/6-1x1-conv.png)
 
 等价于：
 
@@ -588,7 +588,7 @@ $$
 
 数据并行指的是：将小批量分成n块，每个GPU拿到完整参数计算一块数据的梯度。通常性能更好。
 
-![数据并行步骤](pics/7.png)
+![数据并行步骤](pics/7-data-parallelism.png)
 
 当一个模型能用单卡计算时，通常使用数据并行拓展到多卡上。
 
@@ -616,7 +616,7 @@ $$
 p(\textbf{x}) = p(x_1)p(x2|x1)p(x3|x1,x2)...p(x_T)(x_1,...,x_{T-1})
 $$
 
-![序列数据条件概率建模](pics/8.png)
+![序列数据条件概率建模](pics/8-sequence-chain-rule-forward.png)
 
 也可以这么展开(但物理上不一定可行)：
 
@@ -624,7 +624,7 @@ $$
 p(\textbf{x}) = p(x_T)p(x_{T-1}|x_T)p(x_{T-2}|x_{T-1},x_T)...p(x_1|x_2,...,x_T)
 $$
 
-![序列数据条件概率建模](pics/9.png)
+![序列数据条件概率建模](pics/9-sequence-chain-rule-reverse.png)
 
 序列模型即可这样认为：
 
@@ -656,7 +656,7 @@ $$
 x_t = p(x_t|h_t,x_{t-1})
 $$
 
-![潜变量模型](pics/10.png)
+![潜变量模型](pics/10-latent-variable-model.png)
 
 #### 实验17：序列模型的具体实现
 >
@@ -745,7 +745,7 @@ $$
 
 循环神经网络的输出取决于当下输入和前一时间的隐变量。
 
-![rnn](pics/11.png)
+![rnn](pics/11-rnn.png)
 
 - $H_t$ 或 $H_{t-1}$ 为形状为(batch_size,hidden_size)的张量，代表状态。
 
@@ -811,7 +811,7 @@ $$
 
 ## 十二、门控循环单元GRU
 
-![gru](pics/12.png)
+![gru](pics/12-gru.png)
 
 我们发现一个徐丽不是每个观测值都是同等重要的，想只记住相关的观察需要：能关注的机制（更新门）和能遗忘的机制（重置门）。
 
@@ -846,7 +846,7 @@ $$
 
 ## 十三、长短期记忆网络LSTM
 
-![lstm](pics/13.png)
+![lstm](pics/13-lstm.png)
 
 我们有LSTM:
 
@@ -881,7 +881,7 @@ $$
 
 关于双向循环神经网络，有：
 
-![Bidirectional RNN](pics/14.png)
+![Bidirectional RNN](pics/14-bidirectional-rnn.png)
 
 $$
 \overrightarrow{H_t}= f(X_tW_{xh}^{(f)}+\overrightarrow{H}_{t-1}W_{hh}^{(f)}+B_h^{(f)}) \\
@@ -908,23 +908,23 @@ $$
 
 seq2seq从一个句子生成另一个句子。
 
-![seq2seq](pics/15.png)
+![seq2seq](pics/15-seq2seq.png)
 
 编码器是一个RNN（没有输出），读取输入句子，可以是双向RNN（特征提取）。其最后时间步的隐状态用作解码器的初始隐状态。
 
 解码器使用另外一个RNN来输出。
 
-![seq2seq](pics/16.png)
+![seq2seq](pics/16-seq2seq-architecture.png)
 
 关于训推：
 
 训练时解码器使用目标句子作为输入：
 
-![seq2seq-training](pics/17.png)
+![seq2seq-training](pics/17-seq2seq-teacher-forcing.png)
 
 推理时为自回归：
 
-![seq2seq-inferring](pics/15.png)
+![seq2seq-inferring](pics/15-seq2seq.png)
 
 衡量指标--衡量生成序列的好坏的BLEU：
 
@@ -1005,7 +1005,7 @@ $n^T=10^{40}$
 - 保存最好的k个候选
 - 在每个时刻，对每个候选新加一项（n种可能），在kn个选项中选出最好的k个。
 
-![beam-search](pics/18.png)
+![beam-search](pics/18-beam-search.png)
 
 时间复杂度为O(knT)。比如k=5,n=10000,T=10,则knT=5e5。
 
@@ -1104,7 +1104,7 @@ $$
 
 我们注意到可以改动的就是attention score部分（query和key的相似度）：
 
-![attention](pics/19.png)
+![attention](pics/19-attention.png)
 
 常见的attention score function就是：
 
@@ -1150,7 +1150,7 @@ $$
 
 注意力机制在seq2seq的应用：
 
-![attention_in_seq2seq](pics/20.png)
+![attention_in_seq2seq](pics/20-attention-seq2seq.png)
 
 编码器对每次词的输出作为key和value(它们相同)，解码器RNN对上一个词的输出是query（最开始没输出的时候用解码器最后一层的以后一步的输出），注意力的输出和下一个词的词嵌入合并进入RNN。注意力机制可以根据解码器RNN的输出来匹配到合适的编码器RNN的输出来更有效地传递信息。
 
@@ -1203,7 +1203,7 @@ $$
 
 多头注意力(对统一key,value,query,希望抽取不同的信息)：
 
-![multi head attention](pics/21.png)
+![multi head attention](pics/21-multi-head-attention.png)
 
 多头注意力使用h个独立的注意力池化，合并各个头输出得到最终输出。
 
@@ -1213,11 +1213,11 @@ $$
 
 Layer Normalization：
 
-![layer normalization](pics/22.png)
+![layer normalization](pics/22-layer-norm-vs-batch-norm.png)
 
 transformer:
 
-![transformer](pics/23.png)
+![transformer](pics/23-transformer.png)
 
 #### 实验33：transformer的实现
 >
@@ -1225,7 +1225,7 @@ transformer:
 
 ## 十七、BERT(Bidirectional Encoder Representations from Transformers)
 
-![bert](pics/30.png)
+![bert](pics/30-bert.png)
 
 #### 实验34：bert pretraining phase的实现
 >
