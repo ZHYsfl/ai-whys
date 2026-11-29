@@ -16,13 +16,13 @@
 
 ## 一、基础概念
 
-![concepts](pics/24.png)
+![concepts](pics/24-rl-concepts.png)
 
 Agent、Environment、State、Reward、Policy、Action、Done(terminated or truncated)、Episode、Trajectory、Return、StateValue、ActionValue、Advantage、TDError、Markov Property、data buffer、online algorithm、offline algorithm、on policy algorithm、off policy algorithm、Optimal State Value Function、Optimal Action Value Function.
 
 ## 二、q-learning
 
-![q-learning](pics/25.png)
+![q-learning](pics/25-q-learning.png)
 
 q-learning为什么有效的理论推导：
 
@@ -102,7 +102,7 @@ $$
 
 ## 三、DQN
 
-![dqn](pics/26.png)
+![dqn](pics/26-dqn.png)
 
 #### 实验36：DQN 的实现
 >
@@ -112,7 +112,7 @@ $$
 
 基于价值的强化学习算法流派先告一段落，我们进入基于策略的强化学习算法流派的学习。
 
-![dqn](pics/27.png)
+![reinforce](pics/27-reinforce.png)
 
 我们的目标：最大化期望回报 
 
@@ -248,7 +248,7 @@ $$
 
 AC 真正弥补的，是 REINFORCE 的高方差（High Variance）和必须跑完一整个 Episode 才能更新这两个代数缺陷。
 
-![actor-critic](pics/28.png)
+![actor-critic](pics/28-actor-critic.png)
 
 我们之前在第一节推导过一个绝佳的替代品——**优势函数** $A_t$ ：
 
@@ -298,7 +298,7 @@ Actor-Critic 是 Online 的，跑完一局，立刻更新，用完就扔。这�
 
 **PPO 的补丁：Importance Sampling + Clip**:
 
-![ppo](pics/29.png)
+![ppo](pics/29-ppo.png)
 
 PPO 解决这个问题的纯代数方式极其暴力：
 - **第一步（Importance Sampling）**：在更新时，乘以一个比值 $r_t(\theta){}={}\frac{\pi_\theta(a_t|s_t)}{\pi_{old}(a_t|s_t)}$ 。这个比值相当于在数学上“强行纠正”过期数据的分布偏差。这样，你就能用旧数据 $\pi_{old}$ 跑出来的轨迹，反复更新当前的 $\pi_\theta$ 。
